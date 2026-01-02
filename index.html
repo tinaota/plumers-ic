@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plumber in Santee | John Padilla Plumbing Inc. | Emergency Service</title>
+    <meta name="description"
+        content="Top-rated plumbing services in Santee, CA. Family owned for 16+ years. Expert drain cleaning, water heater repair, and leak detection. Call John Padilla Plumbing today!">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- SEO & AI Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Plumber",
+      "name": "John Padilla Plumbing Inc.",
+      "image": "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&q=80&w=1000",
+      "@id": "https://johnpadillaplumbing.com",
+      "url": "https://johnpadillaplumbing.com",
+      "telephone": "(619) 555-0123",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Serving Santee and Surrounding Areas",
+        "addressLocality": "Santee",
+        "addressRegion": "CA",
+        "postalCode": "92071",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.8384,
+        "longitude": -116.9739
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "269"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      "areaServed": ["Santee", "La Mesa", "El Cajon", "San Diego"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Plumbing Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Water Heater Installation" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Drain Cleaning" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Leak Detection" } }
+        ]
+      }
+    }
+    </script>
+
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Header / Nav -->
+    <nav class="glass-nav sticky top-0 z-50 border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-slate-800 leading-none uppercase">John Padilla</span>
+                        <span class="block text-sm font-semibold text-blue-600 tracking-widest uppercase">Plumbing
+                            Inc.</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#services" class="font-medium hover:text-blue-600 transition">Services</a>
+                    <a href="#areas" class="font-medium hover:text-blue-600 transition">Areas</a>
+                    <a href="#why-us" class="font-medium hover:text-blue-600 transition">Why Us</a>
+                    <a href="#reviews" class="font-medium hover:text-blue-600 transition">Reviews</a>
+                    <a href="#faq" class="font-medium hover:text-blue-600 transition">FAQ</a>
+                    <a href="#contact" class="font-medium hover:text-blue-600 transition">Contact</a>
+                    <a href="tel:6195550123"
+                        class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-bold hover:bg-blue-700 transition shadow-lg flex items-center gap-2 text-sm">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        (619) 555-0123
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center gap-4">
+                    <a href="tel:6195550123" class="text-blue-600 p-2 bg-blue-50 rounded-full">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                    <button id="mobileMenuBtn" class="text-slate-800 p-2">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden absolute top-20 left-0 w-full bg-white border-b border-slate-100 shadow-xl py-4 flex flex-col px-6 md:hidden">
+            <a href="#services"
+                class="mobile-link py-3 text-lg font-medium text-slate-700 border-b border-slate-50">Services</a>
+            <a href="#areas"
+                class="mobile-link py-3 text-lg font-medium text-slate-700 border-b border-slate-50">Service Areas</a>
+            <a href="#why-us" class="mobile-link py-3 text-lg font-medium text-slate-700 border-b border-slate-50">Why
+                Us</a>
+            <a href="#reviews"
+                class="mobile-link py-3 text-lg font-medium text-slate-700 border-b border-slate-50">Reviews</a>
+            <a href="#faq" class="mobile-link py-3 text-lg font-medium text-slate-700 border-b border-slate-50">FAQ</a>
+            <a href="#contact" class="mobile-link py-3 text-lg font-medium text-blue-600">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-white relative overflow-hidden"
+        style="background-attachment: fixed; background-image: linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8)), url('images/hero-final.jpg'); background-size: cover; background-position: center center;">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-700/10 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-16 md:py-32 relative z-10 grid md:grid-cols-2 gap-16 items-center">
+            <div class="text-center md:text-left">
+                <div
+                    class="inline-flex items-center bg-blue-500/20 border border-blue-400/30 px-4 py-2 rounded-full text-blue-300 mb-6">
+                    <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i>
+                    <span>Family Owned & Serving Santee for 16+ Years</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-[1.1]">
+                    Expert Plumbing Repairs & <span class="text-blue-500">Fast Solutions</span> in Santee
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-xl">
+                    Don't let a leak disrupt your day. Our licensed technicians provide honest pricing and same-day
+                    service for all your plumbing needs.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-xl font-bold text-lg shadow-2xl transition">
+                        Get a Free Quote
+                    </a>
+                    <div class="flex items-center gap-3 justify-center">
+                        <div class="flex text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <span class="text-sm font-medium">4.9/5 Rating (269 Reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Form -->
+            <div id="contact" class="bg-white rounded-3xl p-8 text-slate-900 shadow-2xl">
+                <h3 class="text-2xl font-bold mb-2">Request Service Now</h3>
+                <p class="text-slate-500 mb-8">Fill out the form below and we'll call you shortly.</p>
+
+                <form id="leadForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name</label>
+                        <input type="text" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                            placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Phone Number</label>
+                        <input type="tel" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                            placeholder="(619) 000-0000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Service Type</label>
+                        <select
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition bg-white">
+                            <option>General Plumbing Repair</option>
+                            <option>Drain Cleaning</option>
+                            <option>Water Heater Issue</option>
+                            <option>Leak Detection</option>
+                            <option>Emergency Service</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 shadow-lg transition transform active:scale-95">
+                        Claim Priority Service
+                    </button>
+                    <div id="formSuccess"
+                        class="hidden bg-green-50 text-green-700 p-4 rounded-xl text-center font-medium border border-green-200 mt-4">
+                        Success! Our team will contact you shortly.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-3">Professional Services</h2>
+            <h3 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 italic">How We Can Help Santee Homeowners
+            </h3>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto">From leaky faucets to whole-house repipes, our
+                technicians bring years of expertise to every job.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div data-aos="fade-up"
+                class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 overflow-hidden group">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="images/drain-service.jpg" alt="Drain Cleaning"
+                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                        <div
+                            class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="droplets" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-3">Drain Cleaning</h4>
+                    <p class="text-slate-500 leading-relaxed mb-6">Got a stubborn clog? We use professional-grade
+                        hydro-jetting and cameras to clear drains fast.</p>
+                    <ul class="space-y-2 text-sm font-medium text-slate-600">
+                        <li class="flex items-center gap-2 text-blue-600"><i data-lucide="check" class="w-4 h-4"></i>
+                            Kitchen Sink Drains</li>
+                        <li class="flex items-center gap-2 text-blue-600"><i data-lucide="check" class="w-4 h-4"></i>
+                            Sewer Main Cleaning</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div data-aos="fade-up" data-aos-delay="100"
+                class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 overflow-hidden group">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="images/heater-service.jpg" alt="Water Heater Service"
+                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                        <div
+                            class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="thermometer-sun" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-3">Water Heater Service</h4>
+                    <p class="text-slate-500 leading-relaxed mb-6">Repair, maintenance, and installation for standard
+                        tanks and modern tankless systems.</p>
+                    <ul class="space-y-2 text-sm font-medium text-slate-600">
+                        <li class="flex items-center gap-2 text-orange-600"><i data-lucide="check" class="w-4 h-4"></i>
+                            Tankless Upgrades</li>
+                        <li class="flex items-center gap-2 text-orange-600"><i data-lucide="check" class="w-4 h-4"></i>
+                            Emergency Repairs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div data-aos="fade-up" data-aos-delay="200"
+                class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 overflow-hidden group">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="images/filter-service.jpg" alt="Water Filtration"
+                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                        <div
+                            class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <h4 class="text-xl font-bold mb-3">Water Filtration</h4>
+                    <p class="text-slate-500 leading-relaxed mb-6">Protect your home and family with whole-house
+                        filtration and water softening systems.</p>
+                    <ul class="space-y-2 text-sm font-medium text-slate-600">
+                        <li class="flex items-center gap-2 text-green-600"><i data-lucide="check" class="w-4 h-4"></i>
+                            Softener Installation</li>
+                        <li class="flex items-center gap-2 text-green-600"><i data-lucide="check" class="w-4 h-4"></i>
+                            Carbon Filtration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Areas Served Section -->
+        <div id="areas" data-aos="fade-up" class="mt-24 pt-16 border-t border-slate-100 text-center">
+            <h3 class="text-2xl font-bold text-slate-900 mb-8">Proudly Serving San Diego's East County</h3>
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="flyToLocation(32.8384, -116.9739, this)"
+                    class="area-btn bg-blue-600 text-white border-blue-600 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 shadow-sm">Santee</button>
+                <button onclick="flyToLocation(32.8572, -116.9222, this)"
+                    class="area-btn bg-slate-50 text-slate-600 border-slate-200 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 hover:border-blue-400 shadow-sm">Lakeside</button>
+                <button onclick="flyToLocation(32.7948, -116.9625, this)"
+                    class="area-btn bg-slate-50 text-slate-600 border-slate-200 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 hover:border-blue-400 shadow-sm">El
+                    Cajon</button>
+                <button onclick="flyToLocation(32.7714, -117.0226, this)"
+                    class="area-btn bg-slate-50 text-slate-600 border-slate-200 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 hover:border-blue-400 shadow-sm">La
+                    Mesa</button>
+                <button onclick="flyToLocation(32.8350, -116.7664, this)"
+                    class="area-btn bg-slate-50 text-slate-600 border-slate-200 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 hover:border-blue-400 shadow-sm">Alpine</button>
+                <button onclick="flyToLocation(32.9628, -117.0358, this)"
+                    class="area-btn bg-slate-50 text-slate-600 border-slate-200 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 hover:border-blue-400 shadow-sm">Poway</button>
+                <button onclick="flyToLocation(32.7157, -117.1611, this)"
+                    class="area-btn bg-slate-50 text-slate-600 border-slate-200 px-6 py-3 rounded-full font-semibold border transition hover:-translate-y-1 hover:border-blue-400 shadow-sm">San
+                    Diego</button>
+            </div>
+
+            <!-- Google Map -->
+            <!-- Leaflet Map -->
+            <div
+                class="rounded-3xl overflow-hidden shadow-lg border border-slate-100 h-96 w-full max-w-5xl mx-auto relative group z-0">
+                <div id="serviceMap"
+                    class="w-full h-full grayscale-[20%] group-hover:grayscale-0 transition duration-700 z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section (Social Proof) -->
+    <section id="reviews" class="bg-slate-900 py-24 text-white">
+        <div data-aos="fade-up" class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 text-center md:text-left">
+                <div>
+                    <h2 class="text-sm font-bold text-blue-400 uppercase tracking-widest mb-3">Client Feedback</h2>
+                    <h3 class="text-3xl md:text-5xl font-extrabold italic">Your Neighbors Love Our Work</h3>
+                </div>
+                <div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <div class="flex text-yellow-400 mb-1">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <span class="font-bold">4.9 Overall Google Rating</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-3xl relative">
+                    <i data-lucide="quote" class="absolute top-4 right-4 w-8 h-8 text-white/10"></i>
+                    <p class="text-slate-300 italic mb-6 leading-relaxed">
+                        "Fantastic experience with John Padilla Plumbing. Both bathroom sinks were leaking and faucets
+                        needed replacing. Jack Willett did a fantastic job. Speedy response!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold">SM
+                        </div>
+                        <div>
+                            <p class="font-bold">Scott Marchand</p>
+                            <p class="text-xs text-slate-500 uppercase">Verified Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-3xl relative">
+                    <i data-lucide="quote" class="absolute top-4 right-4 w-8 h-8 text-white/10"></i>
+                    <p class="text-slate-300 italic mb-6 leading-relaxed">
+                        "Hired this company and Javier Balladares was our tech. He was amazing, super nice and
+                        knowledgeable. Definitely recommend John Padilla Plumbing."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold">AG
+                        </div>
+                        <div>
+                            <p class="font-bold">Arianna Gonzalez</p>
+                            <p class="text-xs text-slate-500 uppercase">Verified Customer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-3xl relative">
+                    <i data-lucide="quote" class="absolute top-4 right-4 w-8 h-8 text-white/10"></i>
+                    <p class="text-slate-300 italic mb-6 leading-relaxed">
+                        "Alejandro Maldonado is an excellent young man. Paid attention to detail and made sure the job
+                        was properly done. I want him for any future projects!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold">RQ
+                        </div>
+                        <div>
+                            <p class="font-bold">Rodney Quinn</p>
+                            <p class="text-xs text-slate-500 uppercase">Verified Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative" data-aos="fade-right">
+                <div class="rounded-[3rem] w-full aspect-square overflow-hidden shadow-2xl relative group">
+                    <img src="images/why-us-final.jpg" alt="Professional Plumber"
+                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-blue-900/40 to-transparent flex items-end p-10 md:p-12">
+                        <div
+                            class="text-white transform transition duration-500 translate-y-2 group-hover:translate-y-0">
+                            <i data-lucide="shield-check" class="w-12 h-12 mb-4 text-blue-400"></i>
+                            <h4 class="text-3xl font-extrabold mb-3">Quality Work Since 2010</h4>
+                            <p class="text-blue-100 text-lg leading-relaxed">We don't just fix pipes; we build lasting
+                                relationships with our Santee neighbors.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-2xl border border-slate-100 max-w-[240px]">
+                    <div class="text-4xl font-black text-blue-600 mb-1">16+</div>
+                    <div class="text-sm font-bold text-slate-500 uppercase tracking-widest">Years Serving San Diego
+                        County</div>
+                </div>
+            </div>
+
+            <div data-aos="fade-left">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-8 italic">Why Santee Trusts John
+                    Padilla Plumbing</h2>
+
+                <div class="space-y-8">
+                    <div class="flex gap-4">
+                        <div class="bg-blue-50 p-3 rounded-2xl text-blue-600 h-fit">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-xl font-bold mb-2">Licensed & Insured Pros</h5>
+                            <p class="text-slate-500">All our technicians are highly trained, background checked, and
+                                dedicated to clear communication.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="bg-blue-50 p-3 rounded-2xl text-blue-600 h-fit">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-xl font-bold mb-2">Same-Day Availability</h5>
+                            <p class="text-slate-500">We prioritize urgent jobs like leaks and burst pipes. We
+                                understand that some issues can't wait.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="bg-blue-50 p-3 rounded-2xl text-blue-600 h-fit">
+                            <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-xl font-bold mb-2">Upfront, Fair Pricing</h5>
+                            <p class="text-slate-500">We provide transparent estimates before any work begins. No
+                                surprises, just honest plumbing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-blue-600 uppercase tracking-widest mb-3">Common Questions</h2>
+                <h3 class="text-3xl font-extrabold text-slate-900">Frequently Asked Questions</h3>
+            </div>
+
+            <div class="space-y-4">
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Do you offer emergency services?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+                        </div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">
+                        Yes! We understand that plumbing disasters don't wait for business hours. We have technicians on
+                        call 24/7 for emergencies like burst pipes and severe clogs in the Santee area.
+                    </p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">What areas do you serve?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+                        </div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">
+                        We are based in Santee but proudly serve the entire East County region, including Lakeside, El
+                        Cajon, La Mesa, Alpine, Poway, and the greater San Diego area.
+                    </p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Are your estimates free?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180">
+                            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+                        </div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">
+                        Absolutely. We provide clear, upfront pricing before we start any work. There are no hidden fees
+                        or surprise charges.
+                    </p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Should I switch to a tankless water heater?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">Tankless heaters are a great choice for energy
+                        efficiency and endless hot water. We can assess your home's gas line and electrical capacity to
+                        see if it's a good fit for you.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">How do I know if I need a water softener?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">If you notice white scale buildup on faucets, dry
+                        itchy skin after showers, or spots on your glassware, you likely have hard water. A softener
+                        protects your pipes and appliances.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">What is hydro-jetting?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">Hydro-jetting uses high-pressure water to scour the
+                        inside of your sewer pipes, removing grease, roots, and sludge that traditional snaking might
+                        miss.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Do you install garbage disposals?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">Yes! We repair jammed disposals and install
+                        high-quality new units. We can help you choose a model that handles your kitchen's needs.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Why is my water pressure so low?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">Low pressure can be caused by a failing pressure
+                        regulator, hidden leaks, or sediment buildup in old galvanized pipes. We can diagnose and fix
+                        the root cause.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">What are signs of a hidden leak?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">Look out for an unexplained spike in your water bill,
+                        the sound of running water when taps are off, warm spots on the floor, or damp drywall.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">My house is old. Do I need to repipe?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">If you have original galvanized steel pipes, they may
+                        be corroding internally. We recommend a repipe with durable Copper or PEX for clean, reliable
+                        water.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Why does my toilet keep running?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">A running toilet often has a worn-out flapper or a
+                        faulty fill valve. It wastes a lot of water but is usually a quick and affordable fix.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">Are you licensed and insured?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">Yes, we are fully licensed (C-36), bonded, and
+                        insured in the state of California. You can trust us to do the job safely and up to code.</p>
+                </details>
+
+                <details data-aos="fade-up"
+                    class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between gap-1.5 text-slate-900 font-bold cursor-pointer">
+                        <h4 class="text-lg">What payment methods do you accept?</h4>
+                        <div class="text-blue-600 transition group-open:rotate-180"><i data-lucide="chevron-down"
+                                class="w-6 h-6"></i></div>
+                    </summary>
+                    <p class="mt-4 leading-relaxed text-slate-600">We accept all major credit cards, personal checks,
+                        and cash. We also offer financing options for larger projects like repipes or installations.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-20">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-white leading-none uppercase tracking-tight">John
+                            Padilla</span>
+                        <span class="block text-sm font-semibold text-blue-600 tracking-widest uppercase">Plumbing
+                            Inc.</span>
+                    </div>
+                </div>
+                <p class="max-w-md mb-8 leading-relaxed">
+                    Providing expert plumbing solutions in Santee and throughout San Diego County. Family-owned and
+                    dedicated to first-class service since 2010.
+                </p>
+                <div class="flex gap-4">
+                    <i data-lucide="map-pin" class="text-blue-500 w-5 h-5"></i>
+                    <span>Serving Santee, La Mesa, El Cajon & San Diego</span>
+                </div>
+            </div>
+
+            <div>
+                <h6 class="text-white font-bold mb-6 uppercase tracking-widest text-sm">Services</h6>
+                <ul class="space-y-4">
+                    <li><a href="#services" class="hover:text-blue-500 transition">Drain Cleaning</a></li>
+                    <li><a href="#services" class="hover:text-blue-500 transition">Water Heaters</a></li>
+                    <li><a href="#services" class="hover:text-blue-500 transition">Leak Detection</a></li>
+                    <li><a href="#services" class="hover:text-blue-500 transition">HVAC Services</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h6 class="text-white font-bold mb-6 uppercase tracking-widest text-sm">Contact Information</h6>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="phone" class="w-4 h-4 text-blue-500"></i>
+                        (619) 555-0123
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-blue-500"></i>
+                        Mon-Sat: 8am - 6pm
+                    </li>
+                    <li class="font-bold text-white pt-2">Se Habla Español</li>
+                </ul>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-900 text-sm text-center md:text-left flex flex-col md:flex-row justify-between gap-4">
+            <p>© 2024 John Padilla Plumbing Inc. All Rights Reserved. CA License #941234 (Mock)</p>
+            <div class="flex justify-center gap-6">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="fixed bottom-6 left-6 right-6 z-50 md:hidden">
+        <a href="tel:6195550123"
+            class="bg-blue-600 text-white p-5 rounded-2xl flex items-center justify-center gap-3 font-bold shadow-2xl transition active:scale-95">
+            <i data-lucide="phone" class="w-6 h-6"></i>
+            CALL FOR FAST SERVICE
+        </a>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop"
+        class="fixed bottom-8 right-8 bg-blue-600 text-white p-4 rounded-full shadow-2xl hover:bg-blue-700 transition-all duration-300 opacity-0 invisible translate-y-4 z-50">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Lead Form Handling
+        const form = document.getElementById('leadForm');
+        const successMsg = document.getElementById('formSuccess');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = form.querySelector('button');
+            submitBtn.innerText = 'Processing...';
+            submitBtn.disabled = true;
+
+            // Mock submission delay
+            setTimeout(() => {
+                form.reset();
+                submitBtn.innerText = 'Claim Priority Service';
+                submitBtn.disabled = false;
+                successMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 5000);
+            }, 1000);
+        });
+
+        // Map Interaction
+        // Initialize Leaflet Map
+        const map = L.map('serviceMap').setView([32.8384, -116.9739], 11);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Locations Data
+        const locations = [
+            { name: "Santee", lat: 32.8384, lng: -116.9739 },
+            { name: "Lakeside", lat: 32.8572, lng: -116.9222 },
+            { name: "El Cajon", lat: 32.7948, lng: -116.9625 },
+            { name: "La Mesa", lat: 32.7714, lng: -117.0226 },
+            { name: "Alpine", lat: 32.8350, lng: -116.7664 },
+            { name: "Poway", lat: 32.9628, lng: -117.0358 },
+            { name: "San Diego", lat: 32.7157, lng: -117.1611 }
+        ];
+
+        // Add Markers
+        locations.forEach(loc => {
+            L.marker([loc.lat, loc.lng])
+                .addTo(map)
+                .bindPopup(`<b class="text-blue-600">${loc.name}</b><br>Service Available`);
+        });
+
+        // Map Interaction
+        function flyToLocation(lat, lng, btn) {
+            // Fly to location
+            map.flyTo([lat, lng], 13, {
+                animate: true,
+                duration: 1.5
+            });
+
+            // Reset all buttons
+            document.querySelectorAll('.area-btn').forEach(b => {
+                b.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                b.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200');
+            });
+
+            // Activate clicked button
+            if (btn) {
+                btn.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200');
+                btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            }
+        }
+    </script>
+</body>
+
+</html>
